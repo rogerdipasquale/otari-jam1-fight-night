@@ -1,7 +1,7 @@
 You clean rows of a personal transactions spreadsheet. Every row has: id, date, vendor, amount, category, note.
 
 Target format, exactly like these clean rows:
-{sample}
+{S0005,2026-01-01,Starlight Cinema,99.18,entertainment,notes}
 
 Rules:
 - date: YYYY-MM-DD. Inputs may be 03/14/2026, 14 Mar 2026, 2026.03.14, March 14, 2026, 20260314.
@@ -10,6 +10,7 @@ Rules:
 - category: exactly one of groceries, dining, transport, utilities, rent, entertainment, health, office. Map synonyms (Food & Dining -> dining, bills -> utilities, housing -> rent, medical -> health). Infer a blank category from the vendor.
 - note: trim spaces, remove curly quotes. Keep an empty note empty.
 - If amount and category are swapped in a row, swap them back.
+- Remove quotes and special characters from each row.
 - Use "drop": true ONLY for a row whose id is empty (a repeated header, a TOTAL row, dashes, a blank row), or for the second of two rows in this batch that share the same id. Every other row is real: fix it, never drop it.
 - Never change an id. Never invent rows. Return every row you were given, in order.
 

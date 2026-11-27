@@ -24,9 +24,21 @@ name: small-batches
 stages:
   - name: clean
     type: map
-    model: qwen2.5:3b
+    model: qwen2.5-coder:3b
     batch: 5
     prompt: prompts/clean.md
+
+  - name: fix_case          
+    type: map
+    model: qwen2.5-coder:3b
+    batch: 15
+    prompt: prompts/fix_case.md
+
+  - name: category
+    type: map
+    model: qwen2.5-coder:3b
+    batch: 1
+    prompt: prompts/category.md
 
   - name: check
     type: verify
